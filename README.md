@@ -6,12 +6,12 @@ A checkers engine in 4 KB of Python: bitboard negamax with alpha-beta, a transpo
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/fatarichi/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/fatarichi/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
-`main.py` is the packed entrypoint: an LZMA payload made with `makefun compress`. It plays through `MAKEFUN_ENV_URL` and searches to a fixed node budget, never a clock. Local grade: Elo ~980 on the practice ladder.
+`main.py` is the packed entrypoint: an LZMA payload made with `makefun compress`. It plays through `MAKEFUN_ENV_URL` and searches to a fixed node budget, never a clock.
 
 ## Design
 
 - 32-square bitboards (one integer per piece type), recursive multi-jump generation with crowning ending the jump.
-- Negamax with alpha-beta, a transposition table, killer moves and principal-variation search.
-- Quiescence search past the horizon so no capture sequence is left unevaluated.
-- Evaluation: material, piece-square tables, mobility (room to move) and trading when ahead.
+- Negamax with alpha-beta, a transposition table, killer/history move ordering, principal-variation search, aspiration windows and late-move reductions.
+- Quiescence search past the horizon; compulsory captures are searched, never stood pat.
+- Evaluation: material, piece-square tables, mobility (room to move), back-rank guard and trading when ahead.
 - Iterative deepening to a fixed node budget per move, so replays play the same moves.
